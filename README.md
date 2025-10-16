@@ -12,7 +12,10 @@ python, openai api
 
 1. Clone the project
 2. Get the api key from openai's website and store it in operating system's environment variables list
-3. run main.py file
+3. Change to project directory in terminal and Create the Virtual Environment using command `python -m venv virt-env`
+4. Activate the Environment on windows machine using command `source "virt-env/Scripts/activate"` 
+6. run main.py file using command `python main.py`
+7. To exit the virtual environment, use command `deactivate`
 
 ### Upcoming features
 
