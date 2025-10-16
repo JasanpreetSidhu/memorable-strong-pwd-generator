@@ -1,11 +1,32 @@
 import re  # Built-in regular expression module
 
+from openai import OpenAI
+import json
+
+import os
+openai_api_key = os.getenv("OPENAI_API_KEY")
+
+def get_4_word_phrase(category):
+  client = OpenAI()
+  response = client.responses.create(
+    prompt={
+      "id": "pmpt_68d2f5254a548197909cb2d28dc73f8a056fd75f9f9c9732",
+      "version": "4",
+      "variables": {
+        "category": category
+      }
+    }
+  )
+  print("hello")
+  return response.output_text
+
 '''
 Removes space, punctuations and special characters from the phrase
 '''
 def create_list_of_words(phrase):
   # find spaces in the phrase
   filtered_words = re.findall("[a-zA-Z]+", phrase)  # a list of words
+  print(filtered_words)
   return filtered_words
 
 '''
@@ -47,6 +68,6 @@ def pwd_generator(phrase):
   return result, len(result)
 
 
-
-pwd, length = pwd_generator("Train, test, iterate, deploy")
+phrase = get_4_word_phrase("software")
+pwd, length = pwd_generator(phrase)
 print(f"Your strong password is {pwd} and its length is {length}.")
